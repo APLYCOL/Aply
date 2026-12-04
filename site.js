@@ -43,3 +43,11 @@ clientsPause.addEventListener('click',()=>{const paused=document.querySelector('
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'inicio'));
 
 if(carouselPaused){carouselPause.textContent='▶';carouselPause.setAttribute('aria-label','Reproducir carrusel')}
+
+const reviewsPause=document.querySelector('.reviews-pause');
+reviewsPause?.addEventListener('click',()=>{
+ const paused=document.querySelector('.home-reviews').classList.toggle('is-paused');
+ reviewsPause.textContent=paused?'Reanudar':'Pausar';
+ reviewsPause.setAttribute('aria-pressed',String(paused));
+ reviewsPause.setAttribute('aria-label',paused?'Reanudar movimiento de reseñas':'Pausar movimiento de reseñas');
+});
