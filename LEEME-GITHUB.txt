@@ -1,0 +1,3 @@
+APLY - todos los archivos en una sola carpeta.
+Descomprime el ZIP y sube todos sus archivos juntos a la raíz del repositorio. Conserva los nombres.
+Incluye las 15 fotos de Apto Alcalá G&S y la portada corregida.

@@ -29,7 +29,22 @@ const carouselPause=document.querySelector('.carousel-pause');
 let carouselIndex=0;
 let carouselPaused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let carouselTimer;
-function showCarouselSlide(index){carouselIndex=(index+carouselSlides.length)%carouselSlides.length;carouselSlides.forEach((slide,i)=>slide.classList.toggle('active',i===carouselIndex));carouselCurrent.textContent=carouselIndex+1}
+const carouselMobile=window.matchMedia('(max-width:600px)');
+const carouselTablet=window.matchMedia('(max-width:1180px), (pointer:coarse)');
+function showCarouselSlide(index){
+ carouselIndex=(index+carouselSlides.length)%carouselSlides.length;
+ const count=carouselMobile.matches?1:carouselTablet.matches?2:3;
+ carouselSlides.forEach((slide,i)=>{
+  const position=(i-carouselIndex+carouselSlides.length)%carouselSlides.length;
+  slide.classList.toggle('active',position<count);
+  slide.style.order=position;
+  slide.setAttribute('aria-hidden',String(position>=count));
+ });
+ carouselCurrent.textContent=Array.from({length:count},(_,i)=>(carouselIndex+i)%carouselSlides.length+1).join(' · ');
+}
+carouselMobile.addEventListener('change',()=>showCarouselSlide(carouselIndex));
+carouselTablet.addEventListener('change',()=>showCarouselSlide(carouselIndex));
+showCarouselSlide(0);
 function startCarousel(){clearInterval(carouselTimer);carouselTimer=setInterval(()=>{if(!carouselPaused&&!document.hidden&&document.querySelector('[data-screen=inicio]').classList.contains('active'))showCarouselSlide(carouselIndex+1)},3500)}
 document.querySelector('.carousel-arrow.next').addEventListener('click',()=>{showCarouselSlide(carouselIndex+1);startCarousel()});
 document.querySelector('.carousel-arrow.previous').addEventListener('click',()=>{showCarouselSlide(carouselIndex-1);startCarousel()});
